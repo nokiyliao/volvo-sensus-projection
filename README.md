@@ -2,19 +2,19 @@
 
 [下載 Volvo-Sensus-Projection-RC6.zip（Windows／macOS 共用）](https://github.com/nokiyliao/volvo-sensus-projection/releases/download/rc6/Volvo-Sensus-Projection-RC6.zip)
 
-**實驗版，僅供停車測試。** MA24 調整了從 Volvo 首頁切入前景、確認小窗展開後再要求全螢幕的流程，實車自動展開仍待確認。CP16 在一台 S90 上曾出現有線無畫面，移除 CP16 後原廠 CarPlay 仍反覆重連，原因未明。若原廠連線不穩，請勿安裝。已安裝後若出現黑畫面或反覆重連，請停止測試。
+**實驗版，僅供停車測試。** MA25 修正 USB 重複接入通知可能中斷 Android Auto 投影的問題，並限制啟動失敗後的重試次數。已通過離線測試，有線與 MA1 的實車穩定性及自動全螢幕仍待驗證。CP16 在一台 S90 上曾出現有線無畫面，移除 CP16 後原廠 CarPlay 仍反覆重連，原因未明。若原廠連線不穩，請勿安裝。已安裝後若出現黑畫面或反覆重連，請停止測試。
 
-2027-01-02 更新，沿用 RC6 檔名與網址。舊下載檔不會自行更新，請重新下載並核對 SHA-256。
+2027-01-02 更新，沿用 RC6 檔名與網址。若先前已下載，請重新下載並解壓至新資料夾，核對 SHA-256 與 MA25 版本後再使用。
 
 
-**只需下載這一個 ZIP。** 包內含安裝精靈、兩份有線初裝指南、Android Auto+ MA24 與 SensusCarPlay CP16，無須另外下載 App 或 `.vbf`。
+**只需下載這一個 ZIP。** 包內含安裝精靈、兩份有線初裝指南、Android Auto+ MA25 與 SensusCarPlay CP16，無須另外下載 App 或 `.vbf`。
 
 | 車上的 Homebrew | 驗證檔案後從哪裡開始？ |
 | --- | --- |
 | 已有 Homebrew（含 1.6.0） | **保留現有版本，跳過 01**，從「存檔」開始。保持背景服務運作，1.6.0 請勿關閉 `SPAppstoreService.exe`。 |
 | 確認尚未安裝 | 做 01 安裝 **Homebrew 1.6.4+local**（沿用 RC5），再存檔、做 02。 |
 
-**只用一種手機也要配對安裝。** Android Auto+ MA24（99／HB）與 SensusCarPlay CP16（122／GX）共用投影控制協定 lease v2，請勿單獨更新或混用新舊版。
+**只用一種手機也要配對安裝。** Android Auto+ MA25（100／HC）與 SensusCarPlay CP16（122／GX）共用投影控制協定 lease v2，請勿單獨更新或混用新舊版。
 
 ## 安裝前先確認
 
@@ -42,15 +42,15 @@ IHU 3.0、3.1、Google 內建系統（AAOS）、硬體或韌體不符、規格�
 ## 02　在電腦驗證車機並製作隨身碟
 
 1. **匯入本車的 `store.log`，須明確驗證為 IHU 3.2 才能做 02。** 缺少紀錄、驗證失敗或只有車款與年式推估就停止。
-2. 使用乾淨的隨身碟（MBR、FAT32）。製作前不可已有 `apps/` 或 `AAProdigy/` 資料夾，即使是空的也會停止。確認沒有 `AAProdigy/settings.txt`，以免 MA24 自動匯入。核對目標隨身碟後用精靈製作 02。無論使用 Android 或 iPhone，精靈都會寫入兩個 App。
-3. **`apps/` 只能有兩個檔案**，MA24 和 CP16 各一個 `.vbf`。確認根目錄沒有 `.vbf`，全碟沒有 `projection-bundle.json` 或設定檔，再安全退出。不符就停止，勿插入車機。
+2. 使用乾淨的隨身碟（MBR、FAT32）。製作前不可已有 `apps/` 或 `AAProdigy/` 資料夾，即使是空的也會停止。確認沒有 `AAProdigy/settings.txt`，以免 MA25 自動匯入。核對目標隨身碟後用精靈製作 02。無論使用 Android 或 iPhone，精靈都會寫入兩個 App。
+3. **`apps/` 只能有兩個檔案**，MA25 和 CP16 各一個 `.vbf`。確認根目錄沒有 `.vbf`，全碟沒有 `projection-bundle.json` 或設定檔，再安全退出。不符就停止，勿插入車機。
 
 ## 02　在車上逐一安裝，保留原有設定
 
 1. 插入隨身碟。**若出現 Gracenote 更新，立即取消並停止安裝。** 遇到 `Replace` 或 `Go back` 也要停止。
 2. 選 **`Homebrew → Repositories → Install from USB → apps`**。從這裡逐一安裝，不會套用清單設定。**勿按 `Projection` 或 `Open Installer`。** 無法從 USB 安裝就停止，勿升級或重裝 Homebrew。
-3. 先核對車上兩個 App 的安裝狀態與版本，再核對碟上的 MA24（99）和 CP16（122）。兩項都已是目標版本就跳過安裝。若已裝版本較新、無法核對或檢查失敗就停止，勿降版。
-4. **先安裝 Android Auto+ MA24（99），成功後再安裝 SensusCarPlay CP16（122）。** 兩項都完成且驗證通過才拔碟，依提示重啟車機。任一項失敗就停止，勿啟動混版。
+3. 先核對車上兩個 App 的安裝狀態與版本，再核對碟上的 MA25（100）和 CP16（122）。兩項都已是目標版本就跳過安裝。若已裝版本較新、無法核對或檢查失敗就停止，勿降版。
+4. **先安裝 Android Auto+ MA25（100），成功後再安裝 SensusCarPlay CP16（122）。** 兩項都完成且驗證通過才拔碟，依提示重啟車機。任一項失敗就停止，勿啟動混版。
 
 ## 停車測試　先用有線，一次只接一支手機
 
