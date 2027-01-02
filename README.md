@@ -2,20 +2,23 @@
 
 [下載 Volvo-Sensus-Projection-RC6.zip（Windows／macOS 共用）](https://github.com/nokiyliao/volvo-sensus-projection/releases/download/rc6/Volvo-Sensus-Projection-RC6.zip)
 
-**已知限制：MA14 在 S90 上可能連線成功、音樂正常，畫面仍停留在 Volvo 首頁。** 本版無法保證自動展開全螢幕。請停車後手動點選 AA+。若仍無畫面，請停止測試。
+**實驗版，僅供停車測試。** MA24 調整了從 Volvo 首頁切入前景、確認小窗展開後再要求全螢幕的流程，實車自動展開仍待確認。CP16 在一台 S90 上曾出現有線無畫面，移除 CP16 後原廠 CarPlay 仍反覆重連，原因未明。若原廠連線不穩，請勿安裝。已安裝後若出現黑畫面或反覆重連，請停止測試。
 
-**只需下載這一個 ZIP。** 包內含安裝精靈、兩份有線初裝指南、Android Auto+ MA14 與 SensusCarPlay CP12.1，無須另外下載 App 或 `.vbf`。
+2027-01-02 更新，沿用 RC6 檔名與網址。舊下載檔不會自行更新，請重新下載並核對 SHA-256。
+
+
+**只需下載這一個 ZIP。** 包內含安裝精靈、兩份有線初裝指南、Android Auto+ MA24 與 SensusCarPlay CP16，無須另外下載 App 或 `.vbf`。
 
 | 車上的 Homebrew | 驗證檔案後從哪裡開始？ |
 | --- | --- |
 | 已有 Homebrew（含 1.6.0） | **保留現有版本，跳過 01**，從「存檔」開始。保持背景服務運作，1.6.0 請勿關閉 `SPAppstoreService.exe`。 |
 | 確認尚未安裝 | 做 01 安裝 **Homebrew 1.6.4+local**（沿用 RC5），再存檔、做 02。 |
 
-**只用一種手機也要配對安裝。** Android Auto+ MA14（89／GN）與 SensusCarPlay CP12.1（118／GP）共用投影控制協定 lease v2，請勿單獨更新或混用新舊版。
+**只用一種手機也要配對安裝。** Android Auto+ MA24（99／HB）與 SensusCarPlay CP16（122／GX）共用投影控制協定 lease v2，請勿單獨更新或混用新舊版。
 
 ## 安裝前先確認
 
-**非官方預發布版，僅供停車測試。** 限 2019 年起出廠、已確認為 Volvo Sensus IHU 3.2 的車輛。S90 僅供實驗，其他車款未經驗證。RC6 尚未在 Windows 上執行測試，也未經實車驗證。
+**非官方預發布版，僅供停車測試。** 限 2019 年起出廠、已確認為 Volvo Sensus IHU 3.2 的車輛。S90 僅供實驗，其他車款未經驗證。本次整包通過 macOS 離線驗收，尚未在 Windows 主機或實車驗收這組版本。
 
 先用同一支手機與 USB 資料線試用原廠有線 Android Auto 或 CarPlay。只測試已確認可用的原廠有線功能，本包無法開通其他功能。**原廠僅支援一項功能的車輛，相容性未驗證。** 兩個 App 可能依偵測到的手機互相啟動。若開啟原廠不支援的 App，立即停止測試。
 
@@ -39,15 +42,15 @@ IHU 3.0、3.1、Google 內建系統（AAOS）、硬體或韌體不符、規格�
 ## 02　在電腦驗證車機並製作隨身碟
 
 1. **匯入本車的 `store.log`，須明確驗證為 IHU 3.2 才能做 02。** 缺少紀錄、驗證失敗或只有車款與年式推估就停止。
-2. 使用乾淨的隨身碟（MBR、FAT32）。製作前不可已有 `apps/` 或 `AAProdigy/` 資料夾，即使是空的也會停止。確認沒有 `AAProdigy/settings.txt`，以免 MA14 自動匯入。核對目標隨身碟後用精靈製作 02。無論使用 Android 或 iPhone，精靈都會寫入兩個 App。
-3. **`apps/` 只能有兩個檔案**，MA14 和 CP12.1 各一個 `.vbf`。確認根目錄沒有 `.vbf`，全碟沒有 `projection-bundle.json` 或設定檔，再安全退出。不符就停止，勿插入車機。
+2. 使用乾淨的隨身碟（MBR、FAT32）。製作前不可已有 `apps/` 或 `AAProdigy/` 資料夾，即使是空的也會停止。確認沒有 `AAProdigy/settings.txt`，以免 MA24 自動匯入。核對目標隨身碟後用精靈製作 02。無論使用 Android 或 iPhone，精靈都會寫入兩個 App。
+3. **`apps/` 只能有兩個檔案**，MA24 和 CP16 各一個 `.vbf`。確認根目錄沒有 `.vbf`，全碟沒有 `projection-bundle.json` 或設定檔，再安全退出。不符就停止，勿插入車機。
 
 ## 02　在車上逐一安裝，保留原有設定
 
 1. 插入隨身碟。**若出現 Gracenote 更新，立即取消並停止安裝。** 遇到 `Replace` 或 `Go back` 也要停止。
 2. 選 **`Homebrew → Repositories → Install from USB → apps`**。從這裡逐一安裝，不會套用清單設定。**勿按 `Projection` 或 `Open Installer`。** 無法從 USB 安裝就停止，勿升級或重裝 Homebrew。
-3. 先核對車上兩個 App 的安裝狀態與版本，再核對碟上的 MA14（89）和 CP12.1（118）。兩項都已是目標版本就跳過安裝。若已裝版本較新、無法核對或檢查失敗就停止，勿降版。
-4. **先安裝 Android Auto+ MA14（89），成功後再安裝 SensusCarPlay CP12.1（118）。** 兩項都完成且驗證通過才拔碟，依提示重啟車機。任一項失敗就停止，勿啟動混版。
+3. 先核對車上兩個 App 的安裝狀態與版本，再核對碟上的 MA24（99）和 CP16（122）。兩項都已是目標版本就跳過安裝。若已裝版本較新、無法核對或檢查失敗就停止，勿降版。
+4. **先安裝 Android Auto+ MA24（99），成功後再安裝 SensusCarPlay CP16（122）。** 兩項都完成且驗證通過才拔碟，依提示重啟車機。任一項失敗就停止，勿啟動混版。
 
 ## 停車測試　先用有線，一次只接一支手機
 
@@ -56,7 +59,7 @@ IHU 3.0、3.1、Google 內建系統（AAOS）、硬體或韌體不符、規格�
 
 試開地圖、播放音樂，再確認能切回原廠畫面。初測勿開啟無線、熱點或自動啟動。本版未啟用原廠藍牙免持（HFP）自動切換。
 
-CP12.1 的無線 CarPlay 僅供選用測試。需有車機原生熱點及可用的區域網路路由，開啟 **Wireless CarPlay** 後須手動按 **Connect**。精靈不會開啟無線投影。CP12.1 不會自動建立或刪除網路別名與路由。若無法確認資源已釋放，會阻止重連，可能需要重啟車機。Android Auto 使用中切換至 CarPlay 會要求確認，投影後可從 **Home** 選 **Disconnect**。
+CP16 的無線 CarPlay 與儀表地圖功能仍在測試。請先確認原廠有線投影穩定，再依指南測試有線連線。
 
 ## 何時停止
 
@@ -70,4 +73,4 @@ CP12.1 的無線 CarPlay 僅供選用測試。需有車機原生熱點及可用�
 
 `Required Notice: Copyright (c) 2026 aaayd (https://github.com/aaayd)`
 
-GitHub 自動產生的原始碼壓縮檔僅含發行倉庫。投影原始碼中的 `private` 表示建置來源，不影響 GPL 授予的權利。CarPlay 舊版 NOTICE 首行沿用 CP6，當中的舊路由行為不適用於 CP12.1。
+GitHub 自動產生的原始碼壓縮檔僅含發行倉庫。投影原始碼中的 `private` 表示建置來源，不影響 GPL 授予的權利。CarPlay 的歷史說明保留供查考，請以包內 `SOURCE-NOTES.txt` 與 `MODIFIED.txt` 為準。
